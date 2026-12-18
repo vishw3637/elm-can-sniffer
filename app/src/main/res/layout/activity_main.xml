@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#121212">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="ELM327 CAN Sniffer &amp; Logger"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:paddingBottom="12dp"/>
+
+    <!-- Device Selector -->
+    <Spinner
+        android:id="@+id/spinnerDevices"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="#2C2C2C"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Optional CAN ID Filter (to prevent BUFFER FULL on clones) -->
+    <EditText
+        android:id="@+id/etFilterId"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Optional Filter CAN ID (e.g., 123 or leave blank)"
+        android:textColorHint="#888888"
+        android:textColor="#FFFFFF"
+        android:background="#1E1E1E"
+        android:paddingHorizontal="12dp"
+        android:inputType="textCapCharacters"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Action Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <Button
+            android:id="@+id/btnConnect"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Connect &amp; Start"
+            android:layout_marginEnd="6dp"/>
+
+        <Button
+            android:id="@+id/btnStop"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Stop &amp; Save"
+            android:enabled="false"
+            android:layout_marginStart="6dp"/>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Status: Idle"
+        android:textColor="#4CAF50"
+        android:textSize="14sp"
+        android:paddingBottom="8dp"/>
+
+    <!-- Live Log View -->
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000000"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/tvLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textColor="#00E676"
+            android:textSize="12sp"
+            android:text="Ready. Pair ELM327 in Android Bluetooth settings first.\n" />
+    </ScrollView>
+</LinearLayout>
